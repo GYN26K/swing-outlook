@@ -6,6 +6,7 @@ split- and dividend-adjusted (auto_adjust=True) so multi-year returns are compar
 from __future__ import annotations
 
 import logging
+import os
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -14,8 +15,11 @@ import pandas as pd
 from swingoutlook.config import PROJECT_ROOT
 
 log = logging.getLogger(__name__)
-CACHE = PROJECT_ROOT / "data" / "cache" / "daily"
-INDEX = {"NIFTY50": "^NSEI", "BANKNIFTY": "^NSEBANK"}
+CACHE = Path(os.environ.get("SWINGOUTLOOK_CACHE", PROJECT_ROOT / "data" / "cache")) / "daily"
+INDEX = {"NIFTY50": "^NSEI", "BANKNIFTY": "^NSEBANK", "INDIAVIX": "^INDIAVIX", "NIFTYMIDCAP": "^NSEMDCP50",
+         "NIFTYIT": "^CNXIT", "NIFTYAUTO": "^CNXAUTO", "NIFTYPHARMA": "^CNXPHARMA", "NIFTYFMCG": "^CNXFMCG",
+         "NIFTYMETAL": "^CNXMETAL", "NIFTYREALTY": "^CNXREALTY", "NIFTYENERGY": "^CNXENERGY",
+         "NIFTYPSUBANK": "^CNXPSUBANK", "NIFTYINFRA": "^CNXINFRA", "NIFTYMEDIA": "^CNXMEDIA"}
 # Old NSE symbols people still type, mapped to the current ones (NSE circulars).
 ALIASES = {"TATAMOTORS": "TMPV", "LTIM": "LTM", "MCDOWELL-N": "UNITDSPR"}
 
@@ -72,3 +76,11 @@ def load_daily(symbol: str, start: str = "2010-01-01", refresh: bool = False,
     cache_dir.mkdir(parents=True, exist_ok=True)
     df.to_csv(path)
     return df
+
+
+def load_cached(symbol: str, cache_dir: Path | None = None) -> pd.DataFrame:
+    """Daily OHLCV from the cache only (no network), whatever its age."""
+    path = (cache_dir or CACHE) / f"{canonical(symbol).replace('^', '_')}.csv"
+    if not path.exists():
+        raise FileNotFoundError(f"{symbol} not in cache ({path}); run `swingoutlook fetch` first")
+    return pd.read_csv(path, index_col="date", parse_dates=True)

@@ -60,6 +60,41 @@ def cmd_backtest(args) -> None:
     print("Saved reports/backtest_report.md, reports/backtest_summary.json, reports/trades_*.csv")
 
 
+def cmd_fetch(args) -> None:
+    from swingoutlook import fetch
+
+    fetch.run(start=args.start, with_fundamentals=not args.no_fundamentals)
+
+
+def _universe(args):
+    import pandas as pd
+
+    from swingoutlook import research
+    from swingoutlook.data import CACHE, load_cached
+
+    meta = pd.read_csv(CACHE.parent / "constituents.csv")
+    syms = sorted(set(meta["symbol"]))
+    fund_dir = CACHE.parent / "fundamentals"
+    u = research.build_universe(syms, load_cached, meta, fund_dir if fund_dir.exists() else None)
+    return u, load_cached
+
+
+def cmd_study(args) -> None:
+    from swingoutlook import study
+
+    u, loader = _universe(args)
+    res = study.run(u, loader, with_fundamentals=not args.no_fundamentals)
+    print(study.save(res))
+    print("Saved reports/study_report.md, reports/study.json, reports/model.json, reports/picks_*.csv")
+
+
+def cmd_scan(args) -> None:
+    from swingoutlook import scan
+
+    u, loader = _universe(args)
+    print(scan.render(scan.run(u, loader, top=args.top)))
+
+
 def cmd_costs(args) -> None:
     from swingoutlook.costs import round_trip
 
@@ -89,6 +124,19 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--limit", type=int)
     b.add_argument("--refresh", action="store_true")
     b.set_defaults(fn=cmd_backtest)
+
+    fe = sub.add_parser("fetch", help="download index lists, prices, VIX, sectors and fundamentals; zip them")
+    fe.add_argument("--start", default="2010-01-01")
+    fe.add_argument("--no-fundamentals", action="store_true")
+    fe.set_defaults(fn=cmd_fetch)
+
+    st = sub.add_parser("study", help="test every indicator, fit the model on training years, report the last 2 years")
+    st.add_argument("--no-fundamentals", action="store_true")
+    st.set_defaults(fn=cmd_study)
+
+    sc = sub.add_parser("scan", help="rank every stock now: this week's and this month's top picks per group")
+    sc.add_argument("--top", type=int, default=10)
+    sc.set_defaults(fn=cmd_scan)
 
     c = sub.add_parser("costs", help="delivery charges for one round trip")
     c.add_argument("--qty", type=int, required=True)
