@@ -1,0 +1,145 @@
+# All thresholds and weights are fixed BEFORE the backtest and are not tuned on its results.
+# Changing them after looking at backtest output turns the backtest into curve fitting.
+
+horizons:
+  week:  {days: 5}
+  month: {days: 21}
+
+# Weight of each technical component in the technical score, per horizon (renormalised).
+technical_weights:
+  week:
+    trend: 0.20
+    momentum_short: 0.30   # RSI, MACD histogram, 1-month return
+    momentum_long: 0.10    # 3- and 6-month return
+    structure: 0.20        # position vs support/resistance, breakouts
+    volume: 0.10
+    relative_strength: 0.10
+  month:
+    trend: 0.30
+    momentum_short: 0.15
+    momentum_long: 0.25
+    structure: 0.10
+    volume: 0.05
+    relative_strength: 0.15
+
+# How technicals and fundamentals are blended into the final score, per horizon.
+blend:
+  week:  {technical: 0.8, fundamental: 0.2}
+  month: {technical: 0.6, fundamental: 0.4}
+
+verdict:
+  buy_score: 25          # blended score >= this -> Buy (unless a major risk flag)
+  sell_score: -25        # blended score <= this -> Sell (exit / avoid; no overnight shorting in cash)
+  max_annual_vol_pct: 60 # above this the stock is Risky whatever the score
+  max_atr_pct: 5.0       # daily ATR as % of price above this -> Risky
+
+backtest:
+  start: "2012-01-01"
+  notional_inr: 100000
+  slippage_pct_per_side: 0.05
+  min_history_days: 260
+
+# Nifty 100-style list of liquid large caps, as of late 2026. Using TODAY's large caps for past
+# years adds survivorship bias (winners that became large are over-represented), which flatters
+# any long-only result. Treat backtest returns as an upper bound.
+universe:
+  - RELIANCE
+  - HDFCBANK
+  - ICICIBANK
+  - INFY
+  - TCS
+  - BHARTIARTL
+  - ITC
+  - LT
+  - SBIN
+  - AXISBANK
+  - KOTAKBANK
+  - HINDUNILVR
+  - BAJFINANCE
+  - MARUTI
+  - SUNPHARMA
+  - HCLTECH
+  - M&M
+  - TITAN
+  - ASIANPAINT
+  - ULTRACEMCO
+  - NTPC
+  - POWERGRID
+  - ONGC
+  - TATASTEEL
+  - TATAMOTORS
+  - WIPRO
+  - NESTLEIND
+  - JSWSTEEL
+  - ADANIENT
+  - ADANIPORTS
+  - COALINDIA
+  - BAJAJFINSV
+  - BAJAJ-AUTO
+  - GRASIM
+  - TECHM
+  - HINDALCO
+  - INDUSINDBK
+  - CIPLA
+  - DRREDDY
+  - EICHERMOT
+  - HEROMOTOCO
+  - BRITANNIA
+  - DIVISLAB
+  - APOLLOHOSP
+  - TATACONSUM
+  - BPCL
+  - SHREECEM
+  - SBILIFE
+  - HDFCLIFE
+  - PIDILITIND
+  - DABUR
+  - GODREJCP
+  - HAVELLS
+  - SIEMENS
+  - DLF
+  - AMBUJACEM
+  - BERGEPAINT
+  - COLPAL
+  - MARICO
+  - LUPIN
+  - TORNTPHARM
+  - BANKBARODA
+  - PNB
+  - CANBK
+  - GAIL
+  - IOC
+  - VEDL
+  - TATAPOWER
+  - BEL
+  - HAL
+  - TRENT
+  - DMART
+  - ICICIGI
+  - ICICIPRULI
+  - BOSCHLTD
+  - MOTHERSON
+  - TVSMOTOR
+  - CHOLAFIN
+  - SRF
+  - PIIND
+  - MUTHOOTFIN
+  - INDIGO
+  - NAUKRI
+  - LTIM
+  - PERSISTENT
+  - MPHASIS
+  - COFORGE
+  - ABB
+  - CUMMINSIND
+  - POLYCAB
+  - BHARATFORG
+  - ASHOKLEY
+  - JINDALSTEL
+  - SAIL
+  - NMDC
+  - HINDPETRO
+  - UPL
+  - AUROPHARMA
+  - ZYDUSLIFE
+  - MCDOWELL-N

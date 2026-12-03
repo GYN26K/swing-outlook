@@ -1,0 +1,93 @@
+"""Command line: `swingoutlook analyze TCS`, `swingoutlook backtest`. Run with --help for options."""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+
+from swingoutlook.config import load
+
+
+def cmd_analyze(args) -> None:
+    from swingoutlook import fundamentals, outlook, technicals
+    from swingoutlook.data import load_daily
+
+    for sym in args.symbols:
+        sym = sym.upper().removesuffix(".NS")
+        df = load_daily(sym, start="2018-01-01", refresh=args.refresh)
+        try:
+            idx = load_daily("NIFTY50", start="2018-01-01", refresh=args.refresh)["close"]
+        except Exception as e:  # noqa: BLE001
+            logging.warning("Nifty 50 unavailable (%s); skipping relative strength", e)
+            idx = None
+        f = technicals.compute(df, idx)
+        if args.no_fundamentals:
+            fv = fundamentals.FundamentalView(None, 0, ["Fundamentals skipped (--no-fundamentals)."])
+        else:
+            try:
+                fv = fundamentals.score(fundamentals.fetch_snapshot(sym))
+            except Exception as e:  # noqa: BLE001
+                fv = fundamentals.FundamentalView(None, 0, [f"Fundamentals unavailable: {e}"])
+        o = outlook.build(sym, f, fv)
+        print(o.to_json() if args.json else outlook.render(o))
+        if len(args.symbols) > 1 and not args.json:
+            print("\n" + "-" * 78 + "\n")
+
+
+def cmd_backtest(args) -> None:
+    from swingoutlook import backtest
+    from swingoutlook.data import load_daily
+
+    cfg = load()
+    syms = [s.upper() for s in args.symbols] if args.symbols else list(cfg["universe"])
+    if args.limit:
+        syms = syms[: args.limit]
+    start = "2010-06-01"
+    summary, trades = backtest.run(syms, lambda s: load_daily(s, start=start, refresh=args.refresh), cfg=cfg)
+    print(backtest.write_report(summary, trades))
+    print("Saved reports/backtest_report.md, reports/backtest_summary.json, reports/trades_*.csv")
+
+
+def cmd_costs(args) -> None:
+    from swingoutlook.costs import round_trip
+
+    c = round_trip(args.qty, args.buy, args.sell)
+    gross = (args.sell - args.buy) * args.qty
+    print(json.dumps({**c.__dict__, "total": round(c.total, 2), "gross_pnl": round(gross, 2),
+                      "net_pnl": round(gross - c.total, 2)}, indent=2))
+
+
+def main(argv: list[str] | None = None) -> None:
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(prog="swingoutlook",
+                                description="1-week / 1-month outlook for NSE stocks (research only, not advice)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    a = sub.add_parser("analyze", help="outlook for one or more NSE symbols, e.g. analyze TCS INFY")
+    a.add_argument("symbols", nargs="+")
+    a.add_argument("--json", action="store_true")
+    a.add_argument("--refresh", action="store_true", help="ignore today's cached prices")
+    a.add_argument("--no-fundamentals", action="store_true")
+    a.set_defaults(fn=cmd_analyze)
+
+    b = sub.add_parser("backtest", help="test the technical signal at week and month horizons")
+    b.add_argument("--symbols", nargs="*", help="default: the universe in config/settings.yaml")
+    b.add_argument("--limit", type=int)
+    b.add_argument("--refresh", action="store_true")
+    b.set_defaults(fn=cmd_backtest)
+
+    c = sub.add_parser("costs", help="delivery charges for one round trip")
+    c.add_argument("--qty", type=int, required=True)
+    c.add_argument("--buy", type=float, required=True)
+    c.add_argument("--sell", type=float, required=True)
+    c.set_defaults(fn=cmd_costs)
+
+    args = p.parse_args(argv)
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()

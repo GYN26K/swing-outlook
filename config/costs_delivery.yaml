@@ -1,0 +1,12 @@
+# NSE equity delivery (CNC) charges. Source: https://zerodha.com/charges (checked 2026-12-03).
+# Rates change: re-check before relying on backtest results.
+source: "https://zerodha.com/charges"
+checked_on: "2026-12-03"
+brokerage_pct: 0.0           # Zerodha delivery brokerage is zero
+stt_buy_pct: 0.1             # STT 0.1% on buy AND sell for delivery
+stt_sell_pct: 0.1
+exchange_txn_pct: 0.00307    # NSE transaction charge, both sides
+sebi_inr_per_crore: 10.0     # both sides
+stamp_buy_pct: 0.015         # buy side only
+gst_pct: 18.0                # on brokerage + exchange txn + SEBI fees
+dp_charge_inr: 15.34         # per scrip per sell day, incl. GST
