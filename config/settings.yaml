@@ -67,7 +67,7 @@ universe:
   - POWERGRID
   - ONGC
   - TATASTEEL
-  - TATAMOTORS
+  - TMPV        # Tata Motors passenger vehicles (symbol changed Oct 2025)
   - WIPRO
   - NESTLEIND
   - JSWSTEEL
@@ -126,7 +126,7 @@ universe:
   - MUTHOOTFIN
   - INDIGO
   - NAUKRI
-  - LTIM
+  - LTM         # LTIMindtree (symbol changed Feb 2026)
   - PERSISTENT
   - MPHASIS
   - COFORGE
@@ -142,4 +142,4 @@ universe:
   - UPL
   - AUROPHARMA
   - ZYDUSLIFE
-  - MCDOWELL-N
+  - UNITDSPR    # United Spirits (symbol changed Jun 2024)

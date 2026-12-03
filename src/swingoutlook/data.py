@@ -16,10 +16,21 @@ from swingoutlook.config import PROJECT_ROOT
 log = logging.getLogger(__name__)
 CACHE = PROJECT_ROOT / "data" / "cache" / "daily"
 INDEX = {"NIFTY50": "^NSEI", "BANKNIFTY": "^NSEBANK"}
+# Old NSE symbols people still type, mapped to the current ones (NSE circulars).
+ALIASES = {"TATAMOTORS": "TMPV", "LTIM": "LTM", "MCDOWELL-N": "UNITDSPR"}
+
+
+def canonical(symbol: str) -> str:
+    s = symbol.upper().strip().removesuffix(".NS")
+    return ALIASES.get(s, s)
 
 
 def to_yahoo(symbol: str) -> str:
     s = symbol.upper().strip()
+    if s.endswith(".NS"):
+        s = canonical(s) + ".NS"
+    else:
+        s = ALIASES.get(s, s)
     if s in INDEX:
         return INDEX[s]
     if s.endswith(".NS") or s.endswith(".BO") or s.startswith("^"):

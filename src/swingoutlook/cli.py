@@ -11,11 +11,19 @@ from swingoutlook.config import load
 
 def cmd_analyze(args) -> None:
     from swingoutlook import fundamentals, outlook, technicals
-    from swingoutlook.data import load_daily
+    from swingoutlook.data import canonical, load_daily
 
-    for sym in args.symbols:
-        sym = sym.upper().removesuffix(".NS")
-        df = load_daily(sym, start="2018-01-01", refresh=args.refresh)
+    failed = []
+    for raw_sym in args.symbols:
+        sym = canonical(raw_sym)
+        if sym != raw_sym.upper().removesuffix(".NS"):
+            print(f"({raw_sym.upper()} now trades as {sym})")
+        try:
+            df = load_daily(sym, start="2018-01-01", refresh=args.refresh)
+        except Exception as e:  # noqa: BLE001
+            print(f"{sym}: skipped, {e}\n")
+            failed.append(sym)
+            continue
         try:
             idx = load_daily("NIFTY50", start="2018-01-01", refresh=args.refresh)["close"]
         except Exception as e:  # noqa: BLE001
@@ -33,6 +41,9 @@ def cmd_analyze(args) -> None:
         print(o.to_json() if args.json else outlook.render(o))
         if len(args.symbols) > 1 and not args.json:
             print("\n" + "-" * 78 + "\n")
+    if failed:
+        print(f"Could not analyse: {', '.join(failed)}")
+        sys.exit(1)
 
 
 def cmd_backtest(args) -> None:

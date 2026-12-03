@@ -120,7 +120,7 @@ def _confidence(blended: float, tech: float, fund: float | None) -> str:
     return "low"
 
 
-def _history_note(horizon: str) -> str | None:
+def _history_note(horizon: str, verdict: str) -> str | None:
     """One line from the last backtest run, so every outlook carries its own track record."""
     path = PROJECT_ROOT / "reports" / "backtest_summary.json"
     if not path.exists():
@@ -129,7 +129,11 @@ def _history_note(horizon: str) -> str | None:
         s = json.loads(path.read_text())[horizon]
     except (KeyError, ValueError):
         return None
-    return (f"Backtest of this technical signal ({s['period']}, {s['symbols']} stocks): Buy signals returned "
+    if verdict == "Sell":
+        return (f"Backtest of the technical Sell signal ({s['period']}, {s['symbols']} stocks): stocks went on to "
+                f"return {s['sell_fwd_mean_pct']:+.2f}% over {HORIZON_LABEL[horizon]}, "
+                f"{s['sell_excess_vs_universe_pct']:+.2f}% vs all stocks (t={s['sell_excess_t_stat']:.1f}).")
+    return (f"Backtest of the technical Buy signal ({s['period']}, {s['symbols']} stocks): Buy signals returned "
             f"{s['buy_fixed_net_mean_pct']:+.2f}% net per {HORIZON_LABEL[horizon]} trade vs "
             f"{s['baseline_net_mean_pct']:+.2f}% for buying any day; excess {s['excess_vs_universe_pct']:+.2f}% "
             f"(t={s['excess_t_stat']:.1f}).")
@@ -163,7 +167,7 @@ def build(symbol: str, f: pd.DataFrame, fund: FundamentalView, cfg: dict | None 
             summary = (f"No clear edge for {HORIZON_LABEL[h]}. Turns bullish on a close above {up:.2f}; "
                        f"weakens on a close below {dn:.2f}.")
         out[h] = HorizonOutlook(h, verdict, _confidence(blended, tech, fund.score), blended, round(tech, 1),
-                                fund.score, _round_plan(plan), summary, risks, _history_note(h))
+                                fund.score, _round_plan(plan), summary, risks, _history_note(h, verdict))
     notes = [
         "Research tool, not investment advice. Prices are delayed daily closes from Yahoo Finance.",
         "'Sell' means exit or avoid: overnight short selling of cash equities is not possible in India.",

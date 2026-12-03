@@ -36,3 +36,12 @@ def test_build_and_render(daily, index_daily):
     assert "1 WEEK" in text and "1 MONTH" in text
     assert o.week.verdict in {"Buy", "Sell", "Risky", "Mixed"}
     assert '"symbol": "TEST"' in o.to_json()
+
+
+def test_old_symbols_map_to_current():
+    from swingoutlook.data import canonical, to_yahoo
+
+    assert canonical("tatamotors") == "TMPV"
+    assert to_yahoo("LTIM") == "LTM.NS"
+    assert to_yahoo("MCDOWELL-N.NS") == "UNITDSPR.NS"
+    assert to_yahoo("NIFTY50") == "^NSEI"
