@@ -1,0 +1,44 @@
+{
+  "weights": {
+    "Nifty 100 (large caps)": {
+      "week": {
+        "vol_annual_pct": -0.0239,
+        "atr_pct": -0.021,
+        "ret_5": -0.0202
+      },
+      "month": {}
+    },
+    "Nifty Midcap 150": {
+      "week": {
+        "ret_5": -0.0335,
+        "macd_hist_pct": -0.0231,
+        "vol_annual_pct": -0.0213,
+        "s_momentum_short": -0.0179,
+        "ret_126_skip21": 0.0167,
+        "s_momentum_long": 0.0145,
+        "vol_ratio_20_100": 0.0136
+      },
+      "month": {
+        "vol_ratio_20_100": 0.0274
+      }
+    },
+    "Nifty Bank": {
+      "week": {},
+      "month": {}
+    }
+  },
+  "regime": {
+    "Nifty 100 (large caps)": {
+      "week": "always invested",
+      "month": null
+    },
+    "Nifty Midcap 150": {
+      "week": "always invested",
+      "month": "always invested"
+    },
+    "Nifty Bank": {
+      "week": null,
+      "month": null
+    }
+  }
+}
