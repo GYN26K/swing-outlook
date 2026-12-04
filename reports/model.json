@@ -2,29 +2,47 @@
   "weights": {
     "Nifty 100 (large caps)": {
       "week": {
-        "vol_annual_pct": -0.0239,
-        "atr_pct": -0.021,
-        "ret_5": -0.0202
+        "vol_annual_pct": -0.0247,
+        "ret_5": -0.0217,
+        "atr_pct": -0.0208
       },
       "month": {}
     },
     "Nifty Midcap 150": {
       "week": {
-        "ret_5": -0.0335,
-        "macd_hist_pct": -0.0231,
-        "vol_annual_pct": -0.0213,
-        "s_momentum_short": -0.0179,
-        "ret_126_skip21": 0.0167,
-        "s_momentum_long": 0.0145,
-        "vol_ratio_20_100": 0.0136
+        "ret_5": -0.0296,
+        "macd_hist_pct": -0.0247,
+        "vol_annual_pct": -0.0218,
+        "s_momentum_short": -0.019,
+        "rsi": -0.0189,
+        "ret_21": -0.0165,
+        "dist_sma50": -0.016,
+        "ret_126_skip21": 0.0158
       },
       "month": {
-        "vol_ratio_20_100": 0.0274
+        "s_momentum_long": 0.0423,
+        "drawdown_52w_pct": 0.0368,
+        "ret_5": -0.036,
+        "ret_126_skip21": 0.0356
       }
     },
     "Nifty Bank": {
-      "week": {},
-      "month": {}
+      "week": {
+        "earnings_yield": 0.0983,
+        "atr_pct": -0.0552,
+        "vol_annual_pct": -0.0531,
+        "ret_5": -0.0524,
+        "drawdown_52w_pct": 0.0492,
+        "s_momentum_short": -0.0426,
+        "rsi": -0.0411,
+        "macd_hist_pct": -0.0379
+      },
+      "month": {
+        "book_yield": 0.242,
+        "vol_annual_pct": -0.1256,
+        "atr_pct": -0.1088,
+        "drawdown_52w_pct": 0.0915
+      }
     }
   },
   "regime": {
@@ -37,8 +55,8 @@
       "month": "always invested"
     },
     "Nifty Bank": {
-      "week": null,
-      "month": null
+      "week": "VIX below its 1-year 80th percentile",
+      "month": "always invested"
     }
   }
 }
