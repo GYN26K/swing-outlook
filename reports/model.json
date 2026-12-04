@@ -1,0 +1,58 @@
+{
+  "weights": {
+    "Nifty 100 (large caps)": {
+      "week": {
+        "vol_annual_pct": -0.0235,
+        "ret_5": -0.0211,
+        "atr_pct": -0.0201
+      },
+      "month": {}
+    },
+    "Nifty Midcap 150": {
+      "week": {
+        "ret_5": -0.0316,
+        "macd_hist_pct": -0.0247,
+        "vol_annual_pct": -0.0229,
+        "s_momentum_short": -0.0211,
+        "rsi": -0.0208,
+        "dist_sma50": -0.0184,
+        "ret_21": -0.0175,
+        "s_volume": -0.013
+      },
+      "month": {
+        "ret_5": -0.0386,
+        "s_momentum_long": 0.0375,
+        "ret_126_skip21": 0.0331
+      }
+    },
+    "Nifty Bank": {
+      "week": {
+        "earnings_yield": 0.0928,
+        "vol_annual_pct": -0.0693,
+        "atr_pct": -0.0634,
+        "drawdown_52w_pct": 0.0559,
+        "s_momentum_short": -0.0426,
+        "rsi": -0.0355,
+        "ret_126_skip21": 0.0333,
+        "macd_hist_pct": -0.0324
+      },
+      "month": {
+        "vol_annual_pct": -0.0858
+      }
+    }
+  },
+  "regime": {
+    "Nifty 100 (large caps)": {
+      "week": "always invested",
+      "month": null
+    },
+    "Nifty Midcap 150": {
+      "week": "always invested",
+      "month": "always invested"
+    },
+    "Nifty Bank": {
+      "week": "breadth: >50% of stocks above 200-day avg",
+      "month": "always invested"
+    }
+  }
+}

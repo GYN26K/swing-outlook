@@ -166,7 +166,13 @@ def render(res: dict) -> str:
                 L += ["", f"New model's ranking skill in the test years: IC {c['ic']:+.3f} (t = {c['t']}, {c['periods']} periods)."]
             L += ["", f"Model weights fitted on training years: " +
                   (", ".join(f"{k} {v:+.3f}" for k, v in hr["weights"].items()) or "none significant"),
-                  f"Sentiment filter chosen on training years: {hr['regime_chosen']}", "",
+                  f"Sentiment filter chosen on training years: {hr['regime_chosen']}", ""]
+            if hr.get("regime_train"):
+                L += ["Sentiment filters tried on training years (new model):", "",
+                      "| Filter | CAGR | Sharpe | Max drawdown |", "| --- | --- | --- | --- |"]
+                L += [f"| {k} | {v['cagr_pct']}% | {v['sharpe']} | {v['max_drawdown_pct']}% |" for k, v in hr["regime_train"].items()]
+                L.append("")
+            L += [
                   "Each indicator on its own (rank IC with the next-period return; |t| >= 2 means unlikely to be luck):", "",
                   "| Indicator | Train IC (t) | Test IC (t) |", "| --- | --- | --- |"]
             te = {r["feature"]: r for r in hr["ic_test"]}

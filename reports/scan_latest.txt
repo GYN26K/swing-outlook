@@ -1,0 +1,46 @@
+Scan as of 2026-12-03 (research only, not advice)
+Market: nifty_above_200 1.00, nifty_ret_21 0.07, vix 15.78, vix_pctile 0.69, breadth_200 0.55, breadth_50 0.86
+
+== Nifty 100 (large caps), week
+   ULTRACEMCO   close   12223.00  target   12652.09 /   13081.18  stop   11864.44
+   CIPLA        close    1444.30  target    1476.33 /    1508.36  stop    1411.98
+   DRREDDY      close    1386.40  target    1429.14 /    1471.88  stop    1355.26
+   JIOFIN       close     218.10  target     225.71 /     227.37  stop     206.69
+   LT           close    4130.00  target    4254.12 /    4258.90  stop    3952.89
+   weakest (avoid): POWERINDIA, CUMMINSIND, IDEA, MOTHERSON, SOLARINDS
+
+== Nifty 100 (large caps), month
+   no indicator was significant in training; no picks
+
+== Nifty Midcap 150, week
+   CRISIL       close    3950.90  target    4075.23 /    4096.57  stop    3781.08
+   CONCOR       close     407.45  target     417.55 /     432.40  stop     397.05
+   LLOYDSME     close    1527.30  target    1590.15 /    1653.00  stop    1433.03
+   BHARTIHEXA   close    1536.60  target    1572.70 /    1609.19  stop    1479.27
+   NAM-INDIA    close     960.00  target    1011.98 /    1016.20  stop     895.41
+   weakest (avoid): MCX, KALYANKJIL, POLICYBZR, FORTIS, ITCHOTELS
+
+== Nifty Midcap 150, month
+   PHOENIXLTD   close    2240.00  target    2438.84 /    2637.68  stop    2120.69
+   JSWINFRA     close     352.10  target     388.64 /     425.18  stop     330.18
+   BLUESTARCO   close    1739.30  target    1933.49 /    2127.69  stop    1622.78
+   HEROMOTOCO   close    5360.00  target    5820.77 /    6281.55  stop    5071.43
+   RADICO       close    4585.00  target    5029.53 /    5474.06  stop    4318.28
+   weakest (avoid): THERMAX, POLICYBZR, TIINDIA, COCHINSHIP, KEI
+
+== Nifty Bank, week
+   SBIN         close    1116.00  target    1153.19 /    1181.60  stop    1081.78
+   BANKBARODA   close     274.50  target     285.64 /     288.21  stop     267.82
+   CANBK        close     128.28  target     132.25 /     136.23  stop     125.00
+   PNB          close     145.70  target     151.81 /     157.91  stop     136.54
+   KOTAKBANK    close     517.35  target     533.98 /     550.60  stop     492.41
+   weakest (avoid): AUBANK, INDUSINDBK, YESBANK, IDFCFIRSTB, HDFCBANK
+
+== Nifty Bank, month
+   KOTAKBANK    close     517.35  target     551.43 /     585.50  stop     466.24
+   SBIN         close    1116.00  target    1192.22 /    1268.45  stop    1070.27
+   HDFCBANK     close     862.00  target     926.41 /     961.40  stop     823.35
+   AXISBANK     close    1408.60  target    1519.27 /    1629.94  stop    1342.20
+   FEDERALBNK   close     349.00  target     376.66 /     404.32  stop     332.29
+   weakest (avoid): YESBANK, AUBANK, INDUSINDBK, UNIONBANK, IDFCFIRSTB
+

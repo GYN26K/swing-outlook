@@ -63,7 +63,7 @@ def cmd_backtest(args) -> None:
 def cmd_fetch(args) -> None:
     from swingoutlook import fetch
 
-    fetch.run(start=args.start, with_fundamentals=not args.no_fundamentals)
+    fetch.run(start=args.start, with_fundamentals=not args.no_fundamentals, only_missing=args.only_missing)
 
 
 def _universe(args):
@@ -128,6 +128,7 @@ def main(argv: list[str] | None = None) -> None:
     fe = sub.add_parser("fetch", help="download index lists, prices, VIX, sectors and fundamentals; zip them")
     fe.add_argument("--start", default="2010-01-01")
     fe.add_argument("--no-fundamentals", action="store_true")
+    fe.add_argument("--only-missing", action="store_true", help="fetch only symbols not yet in the cache, then rebuild the bundle")
     fe.set_defaults(fn=cmd_fetch)
 
     st = sub.add_parser("study", help="test every indicator, fit the model on training years, report the last 2 years")
