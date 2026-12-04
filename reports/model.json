@@ -2,46 +2,42 @@
   "weights": {
     "Nifty 100 (large caps)": {
       "week": {
-        "vol_annual_pct": -0.0247,
-        "ret_5": -0.0217,
-        "atr_pct": -0.0208
+        "vol_annual_pct": -0.0235,
+        "ret_5": -0.0211,
+        "atr_pct": -0.0201
       },
       "month": {}
     },
     "Nifty Midcap 150": {
       "week": {
-        "ret_5": -0.0296,
+        "ret_5": -0.0316,
         "macd_hist_pct": -0.0247,
-        "vol_annual_pct": -0.0218,
-        "s_momentum_short": -0.019,
-        "rsi": -0.0189,
-        "ret_21": -0.0165,
-        "dist_sma50": -0.016,
-        "ret_126_skip21": 0.0158
+        "vol_annual_pct": -0.0229,
+        "s_momentum_short": -0.0211,
+        "rsi": -0.0208,
+        "dist_sma50": -0.0184,
+        "ret_21": -0.0175,
+        "s_volume": -0.013
       },
       "month": {
-        "s_momentum_long": 0.0423,
-        "drawdown_52w_pct": 0.0368,
-        "ret_5": -0.036,
-        "ret_126_skip21": 0.0356
+        "ret_5": -0.0386,
+        "s_momentum_long": 0.0375,
+        "ret_126_skip21": 0.0331
       }
     },
     "Nifty Bank": {
       "week": {
-        "earnings_yield": 0.0983,
-        "atr_pct": -0.0552,
-        "vol_annual_pct": -0.0531,
-        "ret_5": -0.0524,
-        "drawdown_52w_pct": 0.0492,
+        "earnings_yield": 0.0928,
+        "vol_annual_pct": -0.0693,
+        "atr_pct": -0.0634,
+        "drawdown_52w_pct": 0.0559,
         "s_momentum_short": -0.0426,
-        "rsi": -0.0411,
-        "macd_hist_pct": -0.0379
+        "rsi": -0.0355,
+        "ret_126_skip21": 0.0333,
+        "macd_hist_pct": -0.0324
       },
       "month": {
-        "book_yield": 0.242,
-        "vol_annual_pct": -0.1256,
-        "atr_pct": -0.1088,
-        "drawdown_52w_pct": 0.0915
+        "vol_annual_pct": -0.0858
       }
     }
   },
@@ -55,7 +51,7 @@
       "month": "always invested"
     },
     "Nifty Bank": {
-      "week": "VIX below its 1-year 80th percentile",
+      "week": "breadth: >50% of stocks above 200-day avg",
       "month": "always invested"
     }
   }
