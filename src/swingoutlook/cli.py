@@ -38,7 +38,15 @@ def cmd_analyze(args) -> None:
             except Exception as e:  # noqa: BLE001
                 fv = fundamentals.FundamentalView(None, 0, [f"Fundamentals unavailable: {e}"])
         o = outlook.build(sym, f, fv)
-        print(o.to_json() if args.json else outlook.render(o))
+        from swingoutlook import debate
+
+        d = debate.run(sym, df)
+        if args.json:
+            import json as _json
+            print(_json.dumps({"outlook": _json.loads(o.to_json()), "debate": debate.to_dict(d)}, indent=2, default=str))
+        else:
+            print(outlook.render(o))
+            print("\n" + debate.render(d))
         if len(args.symbols) > 1 and not args.json:
             print("\n" + "-" * 78 + "\n")
     if failed:
@@ -95,6 +103,29 @@ def cmd_scan(args) -> None:
     print(scan.render(scan.run(u, loader, top=args.top)))
 
 
+def cmd_debate(args) -> None:
+    from swingoutlook import debate
+    from swingoutlook.data import canonical, load_daily
+
+    for raw in args.symbols:
+        sym = canonical(raw)
+        print(debate.render(debate.run(sym, load_daily(sym, start="2018-01-01", refresh=args.refresh))))
+        print()
+
+
+def cmd_reliability(args) -> None:
+    import pandas as pd
+
+    from swingoutlook import reliability
+    from swingoutlook.data import CACHE, load_cached
+
+    meta = pd.read_csv(CACHE.parent / "constituents.csv")
+    rel = reliability.build(sorted(set(meta["symbol"])), load_cached)
+    md = reliability.render(rel)
+    (reliability.PATH.parent / "indicator_reliability.md").write_text(md, encoding="utf-8")
+    print(md)
+
+
 def cmd_costs(args) -> None:
     from swingoutlook.costs import round_trip
 
@@ -138,6 +169,14 @@ def main(argv: list[str] | None = None) -> None:
     sc = sub.add_parser("scan", help="rank every stock now: this week's and this month's top picks per group")
     sc.add_argument("--top", type=int, default=10)
     sc.set_defaults(fn=cmd_scan)
+
+    db = sub.add_parser("debate", help="every indicator votes Buy/Sell/Hold; bull vs bear; judge weighs by track record")
+    db.add_argument("symbols", nargs="+")
+    db.add_argument("--refresh", action="store_true")
+    db.set_defaults(fn=cmd_debate)
+
+    rl = sub.add_parser("reliability", help="re-measure every indicator's track record on the cached universe")
+    rl.set_defaults(fn=cmd_reliability)
 
     c = sub.add_parser("costs", help="delivery charges for one round trip")
     c.add_argument("--qty", type=int, required=True)

@@ -68,9 +68,17 @@ def load_daily(symbol: str, start: str = "2010-01-01", refresh: bool = False,
             return df[df.index >= pd.Timestamp(start)]
     import yfinance as yf
 
-    raw = yf.download(to_yahoo(symbol), start=start, end=(date.today() + timedelta(days=1)).isoformat(),
-                      interval="1d", auto_adjust=True, progress=False, threads=False)
-    df = from_yfinance(raw)
+    try:
+        raw = yf.download(to_yahoo(symbol), start=start, end=(date.today() + timedelta(days=1)).isoformat(),
+                          interval="1d", auto_adjust=True, progress=False, threads=False)
+        df = from_yfinance(raw)
+    except Exception as e:  # noqa: BLE001
+        log.warning("download failed for %s: %s", symbol, e)
+        df = pd.DataFrame()
+    if df.empty and path.exists():
+        log.warning("using cached prices for %s from %s", symbol, date.fromtimestamp(path.stat().st_mtime))
+        df = pd.read_csv(path, index_col="date", parse_dates=True)
+        return df[df.index >= pd.Timestamp(start)]
     if df.empty:
         raise ValueError(f"No daily data for {symbol} ({to_yahoo(symbol)}). Check the NSE symbol.")
     cache_dir.mkdir(parents=True, exist_ok=True)
