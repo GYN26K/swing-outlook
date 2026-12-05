@@ -1,0 +1,1287 @@
+{
+  "periods": {
+    "train": [
+      "2012-01-01",
+      "2024-11-30"
+    ],
+    "test": [
+      "2024-12-01",
+      "2026-12-31"
+    ]
+  },
+  "stocks": 238,
+  "indicators": {
+    "sma20": {
+      "name": "Price vs 20-day average",
+      "group": "Trend",
+      "rule": "Buy above, Sell below",
+      "week": {
+        "train": {
+          "buy_n": 342412,
+          "buy_excess_pct": 0.009,
+          "buy_hit_pct": 46.2,
+          "sell_n": 278586,
+          "sell_excess_pct": -0.008,
+          "sell_hit_pct": 53.2,
+          "spread_pct": -0.007,
+          "t": -0.11,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58146,
+          "buy_excess_pct": -0.022,
+          "buy_hit_pct": 47.2,
+          "sell_n": 58389,
+          "sell_excess_pct": 0.022,
+          "sell_hit_pct": 52.2,
+          "spread_pct": -0.072,
+          "t": -0.81,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 342412,
+          "buy_excess_pct": 0.072,
+          "buy_hit_pct": 45.6,
+          "sell_n": 278586,
+          "sell_excess_pct": -0.076,
+          "sell_hit_pct": 54.1,
+          "spread_pct": 0.435,
+          "t": 1.36,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 55149,
+          "buy_excess_pct": -0.162,
+          "buy_hit_pct": 46.0,
+          "sell_n": 57578,
+          "sell_excess_pct": 0.157,
+          "sell_hit_pct": 52.4,
+          "spread_pct": -0.515,
+          "t": -1.05,
+          "periods": 23
+        }
+      }
+    },
+    "sma50": {
+      "name": "Price vs 50-day average",
+      "group": "Trend",
+      "rule": "Buy above, Sell below",
+      "week": {
+        "train": {
+          "buy_n": 363063,
+          "buy_excess_pct": 0.026,
+          "buy_hit_pct": 46.4,
+          "sell_n": 256155,
+          "sell_excess_pct": -0.036,
+          "sell_hit_pct": 53.4,
+          "spread_pct": -0.015,
+          "t": -0.14,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58029,
+          "buy_excess_pct": -0.001,
+          "buy_hit_pct": 47.8,
+          "sell_n": 58248,
+          "sell_excess_pct": 0.003,
+          "sell_hit_pct": 52.7,
+          "spread_pct": -0.059,
+          "t": -0.57,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 363063,
+          "buy_excess_pct": 0.107,
+          "buy_hit_pct": 45.7,
+          "sell_n": 256155,
+          "sell_excess_pct": -0.151,
+          "sell_hit_pct": 54.2,
+          "spread_pct": 0.336,
+          "t": 1.55,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 55669,
+          "buy_excess_pct": -0.146,
+          "buy_hit_pct": 46.2,
+          "sell_n": 56800,
+          "sell_excess_pct": 0.162,
+          "sell_hit_pct": 52.5,
+          "spread_pct": 0.004,
+          "t": 0.01,
+          "periods": 23
+        }
+      }
+    },
+    "sma200": {
+      "name": "Price vs 200-day average",
+      "group": "Trend",
+      "rule": "Buy above, Sell below",
+      "week": {
+        "train": {
+          "buy_n": 400617,
+          "buy_excess_pct": 0.034,
+          "buy_hit_pct": 46.7,
+          "sell_n": 209684,
+          "sell_excess_pct": -0.062,
+          "sell_hit_pct": 53.8,
+          "spread_pct": 0.15,
+          "t": 2.56,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58162,
+          "buy_excess_pct": -0.013,
+          "buy_hit_pct": 48.1,
+          "sell_n": 56390,
+          "sell_excess_pct": 0.016,
+          "sell_hit_pct": 53.0,
+          "spread_pct": -0.06,
+          "t": -0.58,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 400617,
+          "buy_excess_pct": 0.15,
+          "buy_hit_pct": 46.2,
+          "sell_n": 209684,
+          "sell_excess_pct": -0.281,
+          "sell_hit_pct": 55.0,
+          "spread_pct": 0.624,
+          "t": 2.41,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 56197,
+          "buy_excess_pct": -0.13,
+          "buy_hit_pct": 46.4,
+          "sell_n": 54547,
+          "sell_excess_pct": 0.157,
+          "sell_hit_pct": 52.8,
+          "spread_pct": -0.064,
+          "t": -0.13,
+          "periods": 23
+        }
+      }
+    },
+    "golden_cross": {
+      "name": "50-day vs 200-day average",
+      "group": "Trend",
+      "rule": "Buy if 50 above 200 (golden cross), Sell if below (death cross)",
+      "week": {
+        "train": {
+          "buy_n": 400420,
+          "buy_excess_pct": 0.036,
+          "buy_hit_pct": 46.8,
+          "sell_n": 209881,
+          "sell_excess_pct": -0.067,
+          "sell_hit_pct": 54.0,
+          "spread_pct": 0.178,
+          "t": 3.13,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58758,
+          "buy_excess_pct": 0.008,
+          "buy_hit_pct": 48.3,
+          "sell_n": 55794,
+          "sell_excess_pct": -0.005,
+          "sell_hit_pct": 53.3,
+          "spread_pct": 0.008,
+          "t": 0.08,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 400420,
+          "buy_excess_pct": 0.152,
+          "buy_hit_pct": 46.3,
+          "sell_n": 209881,
+          "sell_excess_pct": -0.283,
+          "sell_hit_pct": 55.3,
+          "spread_pct": 0.546,
+          "t": 2.07,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 57214,
+          "buy_excess_pct": -0.019,
+          "buy_hit_pct": 47.2,
+          "sell_n": 53530,
+          "sell_excess_pct": 0.044,
+          "sell_hit_pct": 53.6,
+          "spread_pct": 0.017,
+          "t": 0.04,
+          "periods": 23
+        }
+      }
+    },
+    "ema_9_21": {
+      "name": "EMA 9 vs EMA 21",
+      "group": "Trend",
+      "rule": "Buy if fast above slow, Sell if below",
+      "week": {
+        "train": {
+          "buy_n": 358795,
+          "buy_excess_pct": 0.035,
+          "buy_hit_pct": 46.5,
+          "sell_n": 262269,
+          "sell_excess_pct": -0.046,
+          "sell_hit_pct": 53.5,
+          "spread_pct": 0.062,
+          "t": 0.94,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58188,
+          "buy_excess_pct": -0.017,
+          "buy_hit_pct": 47.6,
+          "sell_n": 58340,
+          "sell_excess_pct": 0.016,
+          "sell_hit_pct": 52.6,
+          "spread_pct": -0.07,
+          "t": -0.67,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 358795,
+          "buy_excess_pct": 0.101,
+          "buy_hit_pct": 45.7,
+          "sell_n": 262269,
+          "sell_excess_pct": -0.133,
+          "sell_hit_pct": 54.2,
+          "spread_pct": 0.652,
+          "t": 2.59,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 55544,
+          "buy_excess_pct": -0.175,
+          "buy_hit_pct": 46.0,
+          "sell_n": 57176,
+          "sell_excess_pct": 0.171,
+          "sell_hit_pct": 52.4,
+          "spread_pct": -0.252,
+          "t": -0.47,
+          "periods": 23
+        }
+      }
+    },
+    "adx": {
+      "name": "ADX / DMI (14)",
+      "group": "Trend",
+      "rule": "Buy if ADX>20 and +DI>-DI, Sell if ADX>20 and -DI>+DI, else Hold (no trend)",
+      "week": {
+        "train": {
+          "buy_n": 249998,
+          "buy_excess_pct": 0.012,
+          "buy_hit_pct": 46.1,
+          "sell_n": 160335,
+          "sell_excess_pct": 0.051,
+          "sell_hit_pct": 52.3,
+          "spread_pct": -0.095,
+          "t": -1.32,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 35357,
+          "buy_excess_pct": -0.024,
+          "buy_hit_pct": 47.9,
+          "sell_n": 33674,
+          "sell_excess_pct": 0.096,
+          "sell_hit_pct": 51.3,
+          "spread_pct": -0.114,
+          "t": -0.88,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 249998,
+          "buy_excess_pct": 0.152,
+          "buy_hit_pct": 45.7,
+          "sell_n": 160335,
+          "sell_excess_pct": 0.068,
+          "sell_hit_pct": 53.1,
+          "spread_pct": 0.749,
+          "t": 1.4,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 33182,
+          "buy_excess_pct": -0.216,
+          "buy_hit_pct": 45.9,
+          "sell_n": 32946,
+          "sell_excess_pct": 0.373,
+          "sell_hit_pct": 50.6,
+          "spread_pct": -0.537,
+          "t": -0.97,
+          "periods": 23
+        }
+      }
+    },
+    "supertrend": {
+      "name": "Supertrend (10, 3)",
+      "group": "Trend",
+      "rule": "Buy in uptrend, Sell in downtrend",
+      "week": {
+        "train": {
+          "buy_n": 355588,
+          "buy_excess_pct": 0.014,
+          "buy_hit_pct": 46.3,
+          "sell_n": 266167,
+          "sell_excess_pct": -0.021,
+          "sell_hit_pct": 53.3,
+          "spread_pct": 0.041,
+          "t": 0.69,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 60732,
+          "buy_excess_pct": -0.004,
+          "buy_hit_pct": 47.7,
+          "sell_n": 55871,
+          "sell_excess_pct": 0.003,
+          "sell_hit_pct": 52.8,
+          "spread_pct": -0.061,
+          "t": -0.66,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 355588,
+          "buy_excess_pct": 0.083,
+          "buy_hit_pct": 45.7,
+          "sell_n": 266167,
+          "sell_excess_pct": -0.107,
+          "sell_hit_pct": 54.2,
+          "spread_pct": 0.586,
+          "t": 2.09,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 58000,
+          "buy_excess_pct": -0.117,
+          "buy_hit_pct": 46.2,
+          "sell_n": 54795,
+          "sell_excess_pct": 0.125,
+          "sell_hit_pct": 52.5,
+          "spread_pct": -0.048,
+          "t": -0.12,
+          "periods": 23
+        }
+      }
+    },
+    "psar": {
+      "name": "Parabolic SAR",
+      "group": "Trend",
+      "rule": "Buy when SAR below price, Sell when above",
+      "week": {
+        "train": {
+          "buy_n": 329147,
+          "buy_excess_pct": -0.034,
+          "buy_hit_pct": 45.9,
+          "sell_n": 293114,
+          "sell_excess_pct": 0.038,
+          "sell_hit_pct": 52.9,
+          "spread_pct": -0.132,
+          "t": -3.24,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58169,
+          "buy_excess_pct": -0.039,
+          "buy_hit_pct": 47.0,
+          "sell_n": 58480,
+          "sell_excess_pct": 0.039,
+          "sell_hit_pct": 52.0,
+          "spread_pct": -0.095,
+          "t": -1.11,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 329147,
+          "buy_excess_pct": -0.011,
+          "buy_hit_pct": 45.4,
+          "sell_n": 293114,
+          "sell_excess_pct": 0.013,
+          "sell_hit_pct": 53.9,
+          "spread_pct": -0.34,
+          "t": -2.0,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 55332,
+          "buy_excess_pct": -0.148,
+          "buy_hit_pct": 45.9,
+          "sell_n": 57509,
+          "sell_excess_pct": 0.143,
+          "sell_hit_pct": 52.3,
+          "spread_pct": -0.286,
+          "t": -0.73,
+          "periods": 23
+        }
+      }
+    },
+    "ichimoku": {
+      "name": "Ichimoku cloud",
+      "group": "Trend",
+      "rule": "Buy above the cloud, Sell below, Hold inside",
+      "week": {
+        "train": {
+          "buy_n": 322526,
+          "buy_excess_pct": 0.034,
+          "buy_hit_pct": 46.5,
+          "sell_n": 210608,
+          "sell_excess_pct": -0.04,
+          "sell_hit_pct": 53.3,
+          "spread_pct": 0.126,
+          "t": 1.98,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 48899,
+          "buy_excess_pct": -0.004,
+          "buy_hit_pct": 47.9,
+          "sell_n": 51101,
+          "sell_excess_pct": 0.031,
+          "sell_hit_pct": 52.5,
+          "spread_pct": -0.172,
+          "t": -1.36,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 322526,
+          "buy_excess_pct": 0.132,
+          "buy_hit_pct": 45.9,
+          "sell_n": 210608,
+          "sell_excess_pct": -0.114,
+          "sell_hit_pct": 54.0,
+          "spread_pct": 0.517,
+          "t": 1.95,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 47297,
+          "buy_excess_pct": -0.148,
+          "buy_hit_pct": 46.4,
+          "sell_n": 49420,
+          "sell_excess_pct": 0.235,
+          "sell_hit_pct": 52.1,
+          "spread_pct": -0.133,
+          "t": -0.22,
+          "periods": 23
+        }
+      }
+    },
+    "rsi": {
+      "name": "RSI (14)",
+      "group": "Momentum",
+      "rule": "Buy below 30 (oversold), Sell above 70 (overbought), else Hold",
+      "week": {
+        "train": {
+          "buy_n": 21779,
+          "buy_excess_pct": 0.213,
+          "buy_hit_pct": 48.8,
+          "sell_n": 50939,
+          "sell_excess_pct": -0.086,
+          "sell_hit_pct": 55.0,
+          "spread_pct": 0.362,
+          "t": 1.47,
+          "periods": 468
+        },
+        "test": {
+          "buy_n": 4970,
+          "buy_excess_pct": 0.429,
+          "buy_hit_pct": 52.2,
+          "sell_n": 5942,
+          "sell_excess_pct": 0.1,
+          "sell_hit_pct": 50.1,
+          "spread_pct": 0.265,
+          "t": 0.74,
+          "periods": 78
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 21779,
+          "buy_excess_pct": 0.39,
+          "buy_hit_pct": 47.6,
+          "sell_n": 50939,
+          "sell_excess_pct": 0.376,
+          "sell_hit_pct": 53.9,
+          "spread_pct": 0.381,
+          "t": 0.35,
+          "periods": 112
+        },
+        "test": {
+          "buy_n": 4919,
+          "buy_excess_pct": 0.861,
+          "buy_hit_pct": 52.9,
+          "sell_n": 5527,
+          "sell_excess_pct": 0.246,
+          "sell_hit_pct": 51.9,
+          "spread_pct": 2.647,
+          "t": 1.79,
+          "periods": 18
+        }
+      }
+    },
+    "macd": {
+      "name": "MACD vs signal line",
+      "group": "Momentum",
+      "rule": "Buy if MACD above signal, Sell if below",
+      "week": {
+        "train": {
+          "buy_n": 310432,
+          "buy_excess_pct": -0.02,
+          "buy_hit_pct": 46.2,
+          "sell_n": 309829,
+          "sell_excess_pct": 0.02,
+          "sell_hit_pct": 53.2,
+          "spread_pct": -0.13,
+          "t": -2.62,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58224,
+          "buy_excess_pct": -0.015,
+          "buy_hit_pct": 47.3,
+          "sell_n": 58197,
+          "sell_excess_pct": 0.014,
+          "sell_hit_pct": 52.3,
+          "spread_pct": -0.055,
+          "t": -0.59,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 310432,
+          "buy_excess_pct": -0.014,
+          "buy_hit_pct": 45.4,
+          "sell_n": 309829,
+          "sell_excess_pct": 0.012,
+          "sell_hit_pct": 53.9,
+          "spread_pct": -0.097,
+          "t": -0.37,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 55055,
+          "buy_excess_pct": -0.075,
+          "buy_hit_pct": 46.5,
+          "sell_n": 57558,
+          "sell_excess_pct": 0.077,
+          "sell_hit_pct": 52.8,
+          "spread_pct": -0.284,
+          "t": -0.84,
+          "periods": 23
+        }
+      }
+    },
+    "macd_hist": {
+      "name": "MACD histogram direction",
+      "group": "Momentum",
+      "rule": "Buy if rising 3 days, Sell if falling 3 days",
+      "week": {
+        "train": {
+          "buy_n": 168436,
+          "buy_excess_pct": -0.044,
+          "buy_hit_pct": 45.6,
+          "sell_n": 174690,
+          "sell_excess_pct": 0.072,
+          "sell_hit_pct": 52.5,
+          "spread_pct": -0.118,
+          "t": -1.96,
+          "periods": 636
+        },
+        "test": {
+          "buy_n": 31325,
+          "buy_excess_pct": -0.076,
+          "buy_hit_pct": 46.7,
+          "sell_n": 32851,
+          "sell_excess_pct": 0.067,
+          "sell_hit_pct": 51.9,
+          "spread_pct": -0.26,
+          "t": -1.88,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 168436,
+          "buy_excess_pct": -0.012,
+          "buy_hit_pct": 45.7,
+          "sell_n": 174690,
+          "sell_excess_pct": 0.073,
+          "sell_hit_pct": 54.0,
+          "spread_pct": -0.327,
+          "t": -1.29,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 30184,
+          "buy_excess_pct": -0.049,
+          "buy_hit_pct": 46.3,
+          "sell_n": 31616,
+          "sell_excess_pct": 0.005,
+          "sell_hit_pct": 52.9,
+          "spread_pct": 0.156,
+          "t": 0.32,
+          "periods": 23
+        }
+      }
+    },
+    "stoch": {
+      "name": "Stochastic (14, 3)",
+      "group": "Momentum",
+      "rule": "Buy if below 20 and %K crosses above %D, Sell if above 80 and %K below %D",
+      "week": {
+        "train": {
+          "buy_n": 35136,
+          "buy_excess_pct": -0.036,
+          "buy_hit_pct": 46.0,
+          "sell_n": 42781,
+          "sell_excess_pct": -0.026,
+          "sell_hit_pct": 53.3,
+          "spread_pct": 0.073,
+          "t": 0.5,
+          "periods": 582
+        },
+        "test": {
+          "buy_n": 8202,
+          "buy_excess_pct": 0.042,
+          "buy_hit_pct": 47.5,
+          "sell_n": 8507,
+          "sell_excess_pct": 0.195,
+          "sell_hit_pct": 49.2,
+          "spread_pct": -0.2,
+          "t": -0.66,
+          "periods": 91
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 35136,
+          "buy_excess_pct": -0.07,
+          "buy_hit_pct": 45.8,
+          "sell_n": 42781,
+          "sell_excess_pct": 0.003,
+          "sell_hit_pct": 54.4,
+          "spread_pct": -1.03,
+          "t": -1.4,
+          "periods": 139
+        },
+        "test": {
+          "buy_n": 8140,
+          "buy_excess_pct": 0.385,
+          "buy_hit_pct": 48.1,
+          "sell_n": 7771,
+          "sell_excess_pct": 0.019,
+          "sell_hit_pct": 53.4,
+          "spread_pct": 0.412,
+          "t": 0.31,
+          "periods": 21
+        }
+      }
+    },
+    "williams": {
+      "name": "Williams %R (14)",
+      "group": "Momentum",
+      "rule": "Buy below -80, Sell above -20",
+      "week": {
+        "train": {
+          "buy_n": 115465,
+          "buy_excess_pct": -0.003,
+          "buy_hit_pct": 47.1,
+          "sell_n": 134422,
+          "sell_excess_pct": -0.067,
+          "sell_hit_pct": 54.3,
+          "spread_pct": 0.056,
+          "t": 0.59,
+          "periods": 632
+        },
+        "test": {
+          "buy_n": 26034,
+          "buy_excess_pct": 0.077,
+          "buy_hit_pct": 48.3,
+          "sell_n": 25577,
+          "sell_excess_pct": -0.038,
+          "sell_hit_pct": 52.6,
+          "spread_pct": -0.028,
+          "t": -0.18,
+          "periods": 98
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 115465,
+          "buy_excess_pct": -0.109,
+          "buy_hit_pct": 45.9,
+          "sell_n": 134422,
+          "sell_excess_pct": -0.025,
+          "sell_hit_pct": 54.9,
+          "spread_pct": -0.022,
+          "t": -0.05,
+          "periods": 151
+        },
+        "test": {
+          "buy_n": 25717,
+          "buy_excess_pct": 0.294,
+          "buy_hit_pct": 48.3,
+          "sell_n": 23880,
+          "sell_excess_pct": -0.152,
+          "sell_hit_pct": 54.2,
+          "spread_pct": 0.374,
+          "t": 0.46,
+          "periods": 23
+        }
+      }
+    },
+    "cci": {
+      "name": "CCI (20)",
+      "group": "Momentum",
+      "rule": "Buy below -100 (oversold), Sell above +100 (overbought)",
+      "week": {
+        "train": {
+          "buy_n": 106664,
+          "buy_excess_pct": 0.001,
+          "buy_hit_pct": 47.4,
+          "sell_n": 149913,
+          "sell_excess_pct": -0.092,
+          "sell_hit_pct": 54.8,
+          "spread_pct": 0.055,
+          "t": 0.59,
+          "periods": 632
+        },
+        "test": {
+          "buy_n": 24452,
+          "buy_excess_pct": 0.085,
+          "buy_hit_pct": 48.6,
+          "sell_n": 24157,
+          "sell_excess_pct": -0.055,
+          "sell_hit_pct": 52.8,
+          "spread_pct": -0.006,
+          "t": -0.03,
+          "periods": 98
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 106664,
+          "buy_excess_pct": -0.106,
+          "buy_hit_pct": 46.1,
+          "sell_n": 149913,
+          "sell_excess_pct": -0.055,
+          "sell_hit_pct": 55.1,
+          "spread_pct": -0.513,
+          "t": -0.79,
+          "periods": 151
+        },
+        "test": {
+          "buy_n": 24249,
+          "buy_excess_pct": 0.325,
+          "buy_hit_pct": 48.7,
+          "sell_n": 22773,
+          "sell_excess_pct": -0.212,
+          "sell_hit_pct": 54.3,
+          "spread_pct": 0.465,
+          "t": 0.5,
+          "periods": 23
+        }
+      }
+    },
+    "roc": {
+      "name": "Rate of change (12)",
+      "group": "Momentum",
+      "rule": "Buy if positive, Sell if negative",
+      "week": {
+        "train": {
+          "buy_n": 340335,
+          "buy_excess_pct": -0.005,
+          "buy_hit_pct": 46.2,
+          "sell_n": 280208,
+          "sell_excess_pct": 0.005,
+          "sell_hit_pct": 53.1,
+          "spread_pct": -0.09,
+          "t": -1.65,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58045,
+          "buy_excess_pct": -0.019,
+          "buy_hit_pct": 47.3,
+          "sell_n": 58473,
+          "sell_excess_pct": 0.019,
+          "sell_hit_pct": 52.3,
+          "spread_pct": -0.03,
+          "t": -0.34,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 340335,
+          "buy_excess_pct": 0.048,
+          "buy_hit_pct": 45.5,
+          "sell_n": 280208,
+          "sell_excess_pct": -0.048,
+          "sell_hit_pct": 54.0,
+          "spread_pct": 0.109,
+          "t": 0.51,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 55136,
+          "buy_excess_pct": -0.144,
+          "buy_hit_pct": 45.9,
+          "sell_n": 57576,
+          "sell_excess_pct": 0.142,
+          "sell_hit_pct": 52.3,
+          "spread_pct": -0.525,
+          "t": -1.06,
+          "periods": 23
+        }
+      }
+    },
+    "mom_6m": {
+      "name": "6-month momentum (skip last month)",
+      "group": "Momentum",
+      "rule": "Buy if positive, Sell if negative",
+      "week": {
+        "train": {
+          "buy_n": 393751,
+          "buy_excess_pct": 0.024,
+          "buy_hit_pct": 46.7,
+          "sell_n": 220773,
+          "sell_excess_pct": -0.046,
+          "sell_hit_pct": 53.9,
+          "spread_pct": 0.135,
+          "t": 2.58,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58858,
+          "buy_excess_pct": -0.006,
+          "buy_hit_pct": 48.1,
+          "sell_n": 56572,
+          "sell_excess_pct": 0.015,
+          "sell_hit_pct": 53.0,
+          "spread_pct": -0.05,
+          "t": -0.53,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 393751,
+          "buy_excess_pct": 0.11,
+          "buy_hit_pct": 46.2,
+          "sell_n": 220773,
+          "sell_excess_pct": -0.207,
+          "sell_hit_pct": 55.2,
+          "spread_pct": 0.517,
+          "t": 2.12,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 57583,
+          "buy_excess_pct": -0.023,
+          "buy_hit_pct": 47.1,
+          "sell_n": 54040,
+          "sell_excess_pct": 0.062,
+          "sell_hit_pct": 53.4,
+          "spread_pct": 0.193,
+          "t": 0.49,
+          "periods": 23
+        }
+      }
+    },
+    "bollinger": {
+      "name": "Bollinger Bands (20, 2)",
+      "group": "Volatility",
+      "rule": "Buy below lower band, Sell above upper band",
+      "week": {
+        "train": {
+          "buy_n": 27096,
+          "buy_excess_pct": 0.079,
+          "buy_hit_pct": 49.0,
+          "sell_n": 43291,
+          "sell_excess_pct": -0.156,
+          "sell_hit_pct": 55.9,
+          "spread_pct": 0.138,
+          "t": 0.78,
+          "periods": 521
+        },
+        "test": {
+          "buy_n": 5778,
+          "buy_excess_pct": 0.078,
+          "buy_hit_pct": 49.0,
+          "sell_n": 6490,
+          "sell_excess_pct": -0.19,
+          "sell_hit_pct": 53.7,
+          "spread_pct": 0.257,
+          "t": 0.62,
+          "periods": 87
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 27096,
+          "buy_excess_pct": -0.06,
+          "buy_hit_pct": 46.7,
+          "sell_n": 43291,
+          "sell_excess_pct": -0.089,
+          "sell_hit_pct": 55.4,
+          "spread_pct": 0.89,
+          "t": 1.2,
+          "periods": 125
+        },
+        "test": {
+          "buy_n": 5729,
+          "buy_excess_pct": 0.244,
+          "buy_hit_pct": 48.9,
+          "sell_n": 6065,
+          "sell_excess_pct": -0.305,
+          "sell_hit_pct": 54.1,
+          "spread_pct": 0.152,
+          "t": 0.13,
+          "periods": 20
+        }
+      }
+    },
+    "obv": {
+      "name": "On-balance volume (20-day trend)",
+      "group": "Volume",
+      "rule": "Buy if OBV rising, Sell if falling",
+      "week": {
+        "train": {
+          "buy_n": 353407,
+          "buy_excess_pct": 0.022,
+          "buy_hit_pct": 46.3,
+          "sell_n": 193353,
+          "sell_excess_pct": -0.024,
+          "sell_hit_pct": 53.2,
+          "spread_pct": 0.037,
+          "t": 0.83,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 58365,
+          "buy_excess_pct": -0.026,
+          "buy_hit_pct": 47.0,
+          "sell_n": 42976,
+          "sell_excess_pct": 0.06,
+          "sell_hit_pct": 51.5,
+          "spread_pct": -0.094,
+          "t": -1.07,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 353407,
+          "buy_excess_pct": 0.09,
+          "buy_hit_pct": 45.6,
+          "sell_n": 193353,
+          "sell_excess_pct": -0.078,
+          "sell_hit_pct": 53.8,
+          "spread_pct": 0.213,
+          "t": 1.1,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 55855,
+          "buy_excess_pct": -0.193,
+          "buy_hit_pct": 45.6,
+          "sell_n": 42131,
+          "sell_excess_pct": 0.273,
+          "sell_hit_pct": 51.2,
+          "spread_pct": -0.467,
+          "t": -1.01,
+          "periods": 23
+        }
+      }
+    },
+    "mfi": {
+      "name": "Money flow index (14)",
+      "group": "Volume",
+      "rule": "Buy below 20, Sell above 80",
+      "week": {
+        "train": {
+          "buy_n": 19723,
+          "buy_excess_pct": 0.094,
+          "buy_hit_pct": 48.3,
+          "sell_n": 60650,
+          "sell_excess_pct": -0.003,
+          "sell_hit_pct": 54.3,
+          "spread_pct": 0.045,
+          "t": 0.32,
+          "periods": 586
+        },
+        "test": {
+          "buy_n": 4159,
+          "buy_excess_pct": 0.272,
+          "buy_hit_pct": 50.9,
+          "sell_n": 8118,
+          "sell_excess_pct": -0.014,
+          "sell_hit_pct": 52.1,
+          "spread_pct": 0.264,
+          "t": 0.99,
+          "periods": 92
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 19723,
+          "buy_excess_pct": -0.033,
+          "buy_hit_pct": 46.2,
+          "sell_n": 60650,
+          "sell_excess_pct": 0.418,
+          "sell_hit_pct": 53.3,
+          "spread_pct": -0.225,
+          "t": -0.4,
+          "periods": 140
+        },
+        "test": {
+          "buy_n": 4108,
+          "buy_excess_pct": 0.799,
+          "buy_hit_pct": 50.6,
+          "sell_n": 7506,
+          "sell_excess_pct": -0.12,
+          "sell_hit_pct": 53.1,
+          "spread_pct": 0.456,
+          "t": 0.34,
+          "periods": 22
+        }
+      }
+    },
+    "vol_breakout": {
+      "name": "Breakout on volume",
+      "group": "Volume",
+      "rule": "Buy on close above 20-day high with 1.5x volume, Sell on breakdown below 20-day low with 1.5x volume",
+      "week": {
+        "train": {
+          "buy_n": 20474,
+          "buy_excess_pct": -0.31,
+          "buy_hit_pct": 42.2,
+          "sell_n": 8202,
+          "sell_excess_pct": 0.174,
+          "sell_hit_pct": 49.8,
+          "spread_pct": -0.413,
+          "t": -1.62,
+          "periods": 380
+        },
+        "test": {
+          "buy_n": 3199,
+          "buy_excess_pct": -0.2,
+          "buy_hit_pct": 46.5,
+          "sell_n": 2034,
+          "sell_excess_pct": 0.151,
+          "sell_hit_pct": 49.6,
+          "spread_pct": -0.21,
+          "t": -0.48,
+          "periods": 69
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 20474,
+          "buy_excess_pct": -0.113,
+          "buy_hit_pct": 43.8,
+          "sell_n": 8202,
+          "sell_excess_pct": 0.209,
+          "sell_hit_pct": 51.6,
+          "spread_pct": -0.837,
+          "t": -0.83,
+          "periods": 91
+        },
+        "test": {
+          "buy_n": 2935,
+          "buy_excess_pct": -0.192,
+          "buy_hit_pct": 46.4,
+          "sell_n": 2010,
+          "sell_excess_pct": 0.643,
+          "sell_hit_pct": 48.9,
+          "spread_pct": 0.841,
+          "t": 0.63,
+          "periods": 16
+        }
+      }
+    },
+    "high_52w": {
+      "name": "Near 52-week high",
+      "group": "Price levels",
+      "rule": "Buy within 5% of the 52-week high, Sell if more than 30% below it",
+      "week": {
+        "train": {
+          "buy_n": 115967,
+          "buy_excess_pct": 0.021,
+          "buy_hit_pct": 46.9,
+          "sell_n": 99001,
+          "sell_excess_pct": 0.023,
+          "sell_hit_pct": 54.2,
+          "spread_pct": -0.0,
+          "t": -0.0,
+          "periods": 633
+        },
+        "test": {
+          "buy_n": 16632,
+          "buy_excess_pct": 0.175,
+          "buy_hit_pct": 51.3,
+          "sell_n": 20034,
+          "sell_excess_pct": 0.115,
+          "sell_hit_pct": 52.9,
+          "spread_pct": 0.031,
+          "t": 0.14,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 115967,
+          "buy_excess_pct": 0.051,
+          "buy_hit_pct": 46.3,
+          "sell_n": 99001,
+          "sell_excess_pct": 0.119,
+          "sell_hit_pct": 54.5,
+          "spread_pct": 0.186,
+          "t": 0.32,
+          "periods": 151
+        },
+        "test": {
+          "buy_n": 16037,
+          "buy_excess_pct": 0.483,
+          "buy_hit_pct": 51.1,
+          "sell_n": 19363,
+          "sell_excess_pct": 0.408,
+          "sell_hit_pct": 52.2,
+          "spread_pct": 0.553,
+          "t": 0.6,
+          "periods": 23
+        }
+      }
+    },
+    "sup_res": {
+      "name": "Support / resistance",
+      "group": "Price levels",
+      "rule": "Buy within 1 ATR above support, Sell within 1 ATR below resistance",
+      "week": {
+        "train": {
+          "buy_n": 146323,
+          "buy_excess_pct": -0.005,
+          "buy_hit_pct": 46.5,
+          "sell_n": 129481,
+          "sell_excess_pct": 0.027,
+          "sell_hit_pct": 53.4,
+          "spread_pct": -0.012,
+          "t": -0.32,
+          "periods": 637
+        },
+        "test": {
+          "buy_n": 26115,
+          "buy_excess_pct": -0.004,
+          "buy_hit_pct": 47.8,
+          "sell_n": 24806,
+          "sell_excess_pct": -0.02,
+          "sell_hit_pct": 52.6,
+          "spread_pct": -0.012,
+          "t": -0.15,
+          "periods": 99
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 146323,
+          "buy_excess_pct": -0.018,
+          "buy_hit_pct": 45.9,
+          "sell_n": 129481,
+          "sell_excess_pct": 0.01,
+          "sell_hit_pct": 54.4,
+          "spread_pct": -0.096,
+          "t": -0.65,
+          "periods": 152
+        },
+        "test": {
+          "buy_n": 25240,
+          "buy_excess_pct": -0.053,
+          "buy_hit_pct": 46.8,
+          "sell_n": 24008,
+          "sell_excess_pct": -0.027,
+          "sell_hit_pct": 53.6,
+          "spread_pct": 0.151,
+          "t": 0.46,
+          "periods": 23
+        }
+      }
+    },
+    "candle": {
+      "name": "Last candle pattern",
+      "group": "Price levels",
+      "rule": "Buy on bullish engulfing or hammer, Sell on bearish engulfing or shooting star",
+      "week": {
+        "train": {
+          "buy_n": 29976,
+          "buy_excess_pct": -0.034,
+          "buy_hit_pct": 46.1,
+          "sell_n": 48579,
+          "sell_excess_pct": 0.01,
+          "sell_hit_pct": 53.4,
+          "spread_pct": -0.1,
+          "t": -0.99,
+          "periods": 625
+        },
+        "test": {
+          "buy_n": 6904,
+          "buy_excess_pct": -0.022,
+          "buy_hit_pct": 47.4,
+          "sell_n": 8792,
+          "sell_excess_pct": 0.052,
+          "sell_hit_pct": 51.8,
+          "spread_pct": 0.288,
+          "t": 1.06,
+          "periods": 97
+        }
+      },
+      "month": {
+        "train": {
+          "buy_n": 29976,
+          "buy_excess_pct": -0.009,
+          "buy_hit_pct": 45.5,
+          "sell_n": 48579,
+          "sell_excess_pct": 0.059,
+          "sell_hit_pct": 53.9,
+          "spread_pct": 0.647,
+          "t": 1.08,
+          "periods": 149
+        },
+        "test": {
+          "buy_n": 6530,
+          "buy_excess_pct": -0.037,
+          "buy_hit_pct": 47.5,
+          "sell_n": 8487,
+          "sell_excess_pct": 0.25,
+          "sell_hit_pct": 52.3,
+          "spread_pct": 0.152,
+          "t": 0.3,
+          "periods": 23
+        }
+      }
+    }
+  }
+}

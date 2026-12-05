@@ -88,20 +88,39 @@ def fetch_fundamentals(symbol: str) -> None:
             log.warning("%s %s: %s", kind, symbol, e)
 
 
-def run(start: str = "2010-01-01", with_fundamentals: bool = True) -> Path:
-    lists = fetch_lists()
+def _with_retry(fn, *a, tries: int = 3, wait: float = 5.0):
+    for k in range(tries):
+        try:
+            return fn(*a)
+        except Exception:  # noqa: BLE001
+            if k == tries - 1:
+                raise
+            time.sleep(wait * (k + 1))
+
+
+def run(start: str = "2010-01-01", with_fundamentals: bool = True, only_missing: bool = False) -> Path:
+    if only_missing and (DATA / "constituents.csv").exists():
+        lists = pd.read_csv(DATA / "constituents.csv")
+    else:
+        lists = fetch_lists()
     symbols = sorted(set(lists["symbol"]))
+    if only_missing:
+        have = {p.stem for p in CACHE.glob("*.csv")}
+        symbols = [s for s in symbols if s not in have]
+        print(f"Re-fetching {len(symbols)} missing symbols: {', '.join(symbols)}")
     print(f"{len(symbols)} unique symbols across {', '.join(LISTS)}")
     failed = []
     for code in MARKET_SERIES:
+        if only_missing and (CACHE / f"{code}.csv").exists():
+            continue
         try:
-            load_daily(code, start=start, refresh=True)
+            _with_retry(lambda c: load_daily(c, start=start, refresh=True), code)
         except Exception as e:  # noqa: BLE001
             failed.append(code)
             log.warning("series %s: %s", code, e)
     for i, s in enumerate(symbols, 1):
         try:
-            load_daily(s, start=start, refresh=True)
+            _with_retry(lambda c: load_daily(c, start=start, refresh=True), s)
         except Exception as e:  # noqa: BLE001
             failed.append(s)
             log.warning("prices %s: %s", s, e)

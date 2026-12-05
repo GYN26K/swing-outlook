@@ -17,6 +17,7 @@ pip install -e ".[test]"
 swingoutlook analyze TATAMOTORS
 swingoutlook analyze TCS INFY HDFCBANK
 swingoutlook analyze RELIANCE --json
+swingoutlook debate TCS             # 24 indicators vote Buy/Sell/Hold; judge weighs by track record
 swingoutlook backtest              # ~100 large caps since 2012; writes reports/
 pytest
 ```
@@ -57,3 +58,16 @@ Weights and thresholds were fixed before the backtest and were not tuned on it.
 - Thresholds are absolute, not sector-relative.
 - The backtest universe is today's large caps, which adds survivorship bias in favour of long
   signals.
+
+## Indicator debate
+
+`swingoutlook debate SYMBOL` (also printed by `analyze`): 24 classic indicators (moving averages,
+golden cross, EMA 9/21, ADX/DMI, Supertrend, Parabolic SAR, Ichimoku, RSI, MACD, stochastic,
+Williams %R, CCI, rate of change, 6-month momentum, Bollinger Bands, OBV, MFI, volume breakouts,
+52-week high, support/resistance, candle patterns) each vote Buy / Sell / Hold with the textbook
+rule. The bull side and bear side list their readings; the popular vote is a raw head count.
+
+The judge weighs only indicators with a measured record on ~240 NSE stocks
+(`reports/indicator_reliability.md`, rebuild with `swingoutlook reliability`): Buy-minus-Sell
+excess return significant in 2012 to Nov 2024 (|t| >= 2) and the same direction in the last 2 years.
+Indicators that historically worked backwards count against their own vote.

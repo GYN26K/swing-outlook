@@ -14,7 +14,9 @@ from swingoutlook.outlook import long_levels
 
 def run(u: R.Universe, loader, top: int = 10) -> dict:
     model = json.loads((PROJECT_ROOT / "reports" / "model.json").read_text())
-    last = u.close.index[-1]
+    # Use the latest day that most stocks have (a partial download can leave a lone newer day).
+    counts = u.close.notna().sum(axis=1)
+    last = counts[counts >= 0.8 * counts.max()].index[-1]
     out = {"as_of": str(last.date()), "groups": {}, "market": {k: (None if v.dropna().empty else float(v.dropna().iloc[-1]))
                                                               for k, v in u.market.items()}}
     for g, (lists, min_val) in study.GROUPS.items():

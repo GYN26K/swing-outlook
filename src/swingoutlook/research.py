@@ -249,7 +249,7 @@ def forward(u: Universe, days: int) -> pd.DataFrame:
     return (u.close.shift(-days) / u.open_.shift(-1) - 1) * 100
 
 
-def rank_ic(x: pd.DataFrame, y: pd.DataFrame, min_names: int = 20) -> pd.Series:
+def rank_ic(x: pd.DataFrame, y: pd.DataFrame, min_names: int = 8) -> pd.Series:
     """Daily cross-sectional Spearman correlation between feature and forward return."""
     x, y = x.align(y, join="inner")
     ok = x.notna() & y.notna()
@@ -276,7 +276,7 @@ def ic_table(u: Universe, features: dict[str, str], days: int, start, end, eligi
             rows.append({"feature": k, "label": label, "ic": np.nan, "t": np.nan, "periods": len(s)})
             continue
         t = s.mean() / s.std() * math.sqrt(len(s)) if s.std() > 0 else np.nan
-        rows.append({"feature": k, "label": label, "ic": round(float(ic.mean()), 4), "t": round(float(t), 2),
+        rows.append({"feature": k, "label": label, "ic": round(float(s.mean()), 4), "t": round(float(t), 2),
                      "periods": int(len(s)), "hit_pct": round(float((s > 0).mean() * 100), 1)})
     return pd.DataFrame(rows).set_index("feature")
 
